@@ -20,3 +20,15 @@
 Сначала надо запустить сам визуализатор в папке **rewind-viewer/rewindviewer.exe** или **rewind-viewer/rewindviewer**
 
 А дальше посмотрите команды в **start.bat** и **start.sh**, либо запустите **python3 rewind-client/main.py --help**, чтобы получить список возможных команд. Требуется Python версии не меньше 3.2
+
+## macOS (Apple Silicon)
+Готовые бинарники визуализатора и стратегий собраны только под Linux/Windows.
+
+1. `brew install cmake glfw gcc`
+2. `./start_mac.sh` — один раз собирает визуализатор в **rewind-viewer/build/rewindviewer**, компилирует ботов в **strategies/mac** (без x86-специфичных строк), запускает визуализатор и игру
+
+Повтор игры: `python3 rewind-client/main.py --replay ../games/<file>.gamelog` (визуализатор должен быть запущен из папки **rewind-viewer**: `./build/rewindviewer`).
+
+Визуализатор показывает одну игру за раз: каждое новое подключение очищает сцену.
+
+Не используйте `--proc` больше 1: потоки делят глобальный `config.tick`.
