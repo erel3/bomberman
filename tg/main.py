@@ -9,8 +9,8 @@ import traceback
 import signal
 import sys
 
-token = ""
-secret = ""
+# secrets_local.py is gitignored; it defines: token = "<bot token>", secret = "<secret>"
+from secrets_local import token, secret
 
 bot = telebot.TeleBot(token, threaded=False)
 

@@ -1,3 +1,4 @@
 sqlite.db
 */__pycache__
 *.pyc
+secrets_local.py
